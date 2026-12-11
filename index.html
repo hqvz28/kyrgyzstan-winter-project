@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyrgyzstan mùa đông</title>
+<meta name="claude:search" content="Sổ tay ăn uống và khám phá cho chuyến đi mùa đông Kyrgyzstan, tiếng Việt. Người xem chọn điểm dừng trên dải núi tuyết để xem món ăn, hoạt động và quà đặc trưng, tra thực đơn có giá som và đồng, combo bữa tối cho nhóm, lịch ăn tối theo ngày và món nên thử. Giao diện dải đỏ cờ Kyrgyz với dãy núi Thiên Sơn và tuyến đường các điểm dừng, giống một tấm bản đồ hành trình in trên nỉ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel companion
+   IDEA a felt-printed route map of the trip, in the Kyrgyz flag's red and sun yellow
+   PICTURE Tian Shan skyline with the road of nine stops; tap a stop to open its region
+   COLOUR white ground, flag red #d0102a in full-width bands, sun yellow #ffb81c, ink #1b1416
+   TYPE Montserrat 800 display + Inter text (both cover Vietnamese and Cyrillic)
+   LAYOUT red band with title and route across the top; sticky tabs; content in up to three columns, one on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140c0e);--ink:light-dark(#1b1416,#f4ecea);--mute:light-dark(#6d6062,#b5a7a8);--red:#d0102a;--redd:light-dark(#a50c21,#ff4d5e);--sun:#ffb81c;--line:light-dark(#ebe3e3,#33262a);--soft:light-dark(#fbf1ef,#21161a);--panel:light-dark(#fff,#1a1114)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--red);color:#fff}
+.hero .wrap{padding-top:clamp(20px,3vw,36px)}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+.hero p{margin:6px 0 0;font-size:16px;color:#ffe3e6}
+.fig{position:relative;height:clamp(210px,26vw,280px);margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stop{cursor:pointer}
+.stop:focus{outline:none}
+.stop:focus-visible circle.ring{stroke:var(--sun);stroke-width:3}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <h1>Kyrgyzstan mùa đông</h1>
+    <p>Ăn gì, chơi gì, mua gì ở từng điểm dừng · nhóm 10 người · 9–16/2/2027</p>
+  </div>
+  <div class="fig" id="route"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-top:10px;padding-bottom:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--soft);padding:4px;border-radius:12px}
+.tab{font:600 14px Inter,sans-serif;border:0;background:transparent;color:var(--ink);padding:9px 14px;border-radius:9px;cursor:pointer;min-height:40px}
+.tab:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.tab[aria-selected=true]{background:var(--red);color:#fff}
+.tools{display:flex;gap:8px;flex:1 1 260px;justify-content:flex-end}
+select,input{font:16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px;width:100%;max-width:340px}
+select:focus,input:focus,.tab:focus-visible,.chip:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+@media(max-width:600px){.tools{justify-content:stretch}select,input{max-width:none}.tab{padding:8px 11px;font-size:13.5px}}
+</style>
+<nav class="bar">
+  <div class="wrap">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="tools" id="tools"></div>
+  </div>
+</nav>
+
+<style>
+main{padding-top:clamp(20px,3vw,36px);padding-bottom:48px}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;margin-bottom:22px}
+.lead h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.lead .when{font:600 14px Inter;color:var(--redd);white-space:nowrap}
+.lead p{grid-column:1/-1;margin:0;max-width:70ch;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col h3{font-size:18px;font-weight:800;padding-bottom:8px;border-bottom:3px solid var(--red);display:flex;justify-content:space-between;align-items:baseline}
+.col h3 span{font:500 13px Inter;color:var(--mute)}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}
+.item b{display:block;font-weight:600}
+.item div{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{font:500 14px Inter;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 13px;border-radius:999px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
+@media(max-width:760px){.dishes{grid-template-columns:minmax(0,1fr)}}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dish .n{font-weight:600}
+.dish .ru{color:var(--mute);font-size:14px}
+.dish .d{grid-column:1/-1;font-size:15px}
+.dish .meta{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.pr{text-align:right;white-space:nowrap;font-weight:600;color:var(--redd);font-variant-numeric:tabular-nums}
+.pr small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.star{display:inline-block;font:600 12px Inter;background:var(--sun);color:#2a1a00;padding:1px 7px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+<main class="wrap" id="view"></main>
+
+<style>
+.combos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.combo{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
+.combo .top{background:var(--soft);padding:16px 18px}
+.combo h3{font-size:19px;font-weight:800}
+.combo .when{font-size:13px;color:var(--mute);margin-top:4px}
+.combo .pp{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.combo .pp strong{font:800 30px Montserrat,sans-serif;color:var(--redd);letter-spacing:-.02em;white-space:nowrap}
+.combo .pp span{font-size:13px;color:var(--mute)}
+.combo .why{padding:12px 18px 0;font-size:15px;margin:0}
+.combo table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 0}
+.combo td{padding:7px 18px;border-top:1px solid var(--line);vertical-align:top}
+.combo td.q{white-space:nowrap;color:var(--mute);padding-left:0;padding-right:0;text-align:center;width:44px}
+.combo td.p{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;padding-left:0}
+.combo td small{display:block;color:var(--mute);font-size:13px}
+.combo .tot{margin-top:auto;display:flex;justify-content:space-between;padding:12px 18px;border-top:2px solid var(--ink);font-weight:600}
+.note{background:var(--soft);border-left:4px solid var(--sun);border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:22px;font-size:15px;max-width:80ch}
+.days{display:grid;gap:0}
+.day{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.day .dt{font:800 30px Montserrat,sans-serif;letter-spacing:-.02em;color:var(--redd);line-height:1}
+.day .dt small{display:block;font:500 13px Inter;color:var(--mute);margin-top:6px;letter-spacing:0}
+.day h3{font-size:20px;font-weight:800}
+.tag{display:inline-block;font:600 12.5px Inter;padding:2px 9px;border-radius:999px;background:var(--soft);margin:6px 6px 0 0}
+.tag.inc{background:var(--sun);color:#2a1a00}
+.day p{margin:8px 0 0;max-width:72ch}
+.day .cb{margin-top:8px;font-size:15px}
+.day ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);gap:6px}.day .dt{font-size:24px}.day .dt small{display:inline;margin-left:8px}}
+.stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+.cost{font-size:13px;color:var(--mute);white-space:nowrap}
+footer{background:var(--red);color:#ffe3e6;font-size:13.5px}
+footer .wrap{padding-top:22px;padding-bottom:26px;max-width:1240px}
+footer p{margin:0;max-width:90ch}
+</style>
+<footer><div class="wrap"><p>Giá trong Thực đơn và Combo lấy từ danh sách món giao hàng của chuỗi Navat ở Bishkek, nên chỉ để tham khảo ở nơi khác. Giá đồng quy đổi theo 1 som ≈ 295 đồng, làm tròn đến nghìn. Mô tả món theo cách thường làm, nhà hàng có thể làm khác. Quán có thể đóng hoặc đổi giờ vào mùa đông, nên hỏi guide trước.</p></div></footer>
+
+<script>
+{
+const RATE = 295;
+const vnd = s => (Math.round(s*RATE/1000)*1000).toLocaleString("vi-VN");
+
+// [nhóm, tên Việt, tên Nga, giá som, khẩu phần, mô tả, nên thử]
+const D = [
+ ["Cơm","Cơm Toy Ashi","Плов Той Аши",520,"325–450 g","Cơm kiểu pilaf ăn trong tiệc cưới, nấu cùng thịt và rau củ.",true],
+ ["Cơm","Cơm Toy Ashi lễ hội","Праздничный Той ашы",620,"520 g","Bản lễ hội của Toy Ashi, nhiều topping hơn.",false],
+ ["Cơm","Cơm Ganfan kiểu nhà","Ганфан по-домашнему",520,"600 g","Cơm trắng ăn với sốt thịt rau xào đậm vị phủ lên, kiểu Dungan.",false],
+ ["Cơm","Cơm Gyuro-ganfan","Гюро-ганфан",520,"600 g","Cơm ăn với sốt gyuro (thịt và rau xào đặc).",false],
+ ["Mì","Mì Lagman kiểu nhà","Лагман по-домашнему",520,"500 g","Mì kéo tay ăn với sốt thịt và rau, có nước sốt.",true],
+ ["Mì","Mì Gyuro-lagman","Гюро-лагман",520,"500 g","Mì kéo tay luộc, phủ sốt thịt rau xào đặc.",false],
+ ["Mì","Mì Gyuro-lagman chay","Вегетарианский гюро-лагман",470,"500 g","Như trên nhưng không có thịt.",false],
+ ["Mì","Mì xào Boso-lagman","Босо-лагман",505,"550 g","Mì xào khô với thịt và rau.",false],
+ ["Mì","Mì Soomyan","Соомян",505,"550 g","Món mì kiểu Dungan, nhiều khả năng là mì với sốt hoặc nước dùng.",false],
+ ["Bánh","Manty nhân thịt","Манты с мясом",515,"5 cái","Bánh bao hấp nhân thịt bò hoặc cừu với hành.",true],
+ ["Bánh","Manty nhân bí ngô","Манты с тыквой по сезону",465,"5 cái","Bánh bao hấp nhân bí ngô, theo mùa.",false],
+ ["Bánh","Manty nhân khoai tây","Манты с картофелем",440,"5 cái","Bánh bao hấp nhân khoai tây.",false],
+ ["Bánh","Manty chiên nhân thịt","Жареные манты с мясом",530,"5 cái","Manty nhân thịt, chiên giòn bên ngoài.",false],
+ ["Bánh","Manty chiên nhân bí ngô","Жареные манты с тыквой",490,"","Manty bí ngô chiên.",false],
+ ["Bánh","Manty chiên nhân khoai tây","Жареные манты с картофелем",465,"5 cái","Manty khoai tây chiên.",false],
+ ["Bánh","Hoành thánh chiên Chuchvara","Жаренная чучвара",435,"200–230 g","Hoành thánh nhỏ nhân thịt, chiên.",false],
+ ["Thịt và cá","Thịt xào Kuurdak kiểu nhà","Куурдак по-домашнему",875,"530 g","Thịt xào hoặc chiên với hành, thường có khoai tây. Món du mục kinh điển.",true],
+ ["Thịt và cá","Gà xào Kuurdak","Куурдак из курицы",715,"550 g","Kuurdak làm bằng thịt gà.",false],
+ ["Thịt và cá","Lazuro","Лазуро",670,"300 g","Món Dungan thịt hoặc gà xào cay với ớt. Nên hỏi lại nhà hàng.",false],
+ ["Thịt và cá","Gà sốt mè","Курица с кунжутом",570,"300 g","Gà sốt ngọt mặn, rắc mè.",false],
+ ["Thịt và cá","Gà sốt chua ngọt","Курица в кисло-сладком соусе",640,"300 g","Gà chiên sốt chua ngọt.",false],
+ ["Thịt và cá","Cá sốt chua ngọt","Рыба в кисло-сладком соусе",790,"300 g","Cá chiên sốt chua ngọt.",false],
+ ["Thịt và cá","Thịt bê áp chảo với ớt","Филе телятины с перцем на жаровне",720,"350 g","Phi lê thịt bê nướng chảo nóng với ớt chuông.",false],
+ ["Thịt và cá","Cá hồi áp chảo với ớt","Филе форели с перцем на жаровне",770,"350 g","Phi lê cá hồi nướng chảo nóng với ớt chuông.",false],
+];
+const byName = Object.fromEntries(D.map(d=>[d[1],d]));
+
+// Combo cho nhóm. serves = số người, items = [tên món, số phần]
+const COMBOS = [
+ {k:"A", name:"Combo A · Tiệc mì và manty", serves:10, when:"Ngày 1 và ngày 7 ở Bishkek",
+  why:"Nhanh, nóng, dễ chia. Hợp bữa tối đến muộn hoặc khi cả nhóm mệt.",
+  items:[["Mì Lagman kiểu nhà",3],["Mì Gyuro-lagman",2],["Mì xào Boso-lagman",1],["Manty nhân thịt",2],["Manty nhân bí ngô",1],["Hoành thánh chiên Chuchvara",1]]},
+ {k:"B", name:"Combo B · Du mục kinh điển", serves:10, when:"Ngày 2 (nhờ chủ nhà nấu), ngày 6 và ngày 7",
+  why:"Thịt xào kuurdak, cơm Toy Ashi và manty, là những món người địa phương hay gọi nhất.",
+  items:[["Thịt xào Kuurdak kiểu nhà",2],["Gà xào Kuurdak",1],["Cơm Toy Ashi",3],["Manty nhân thịt",2],["Mì Lagman kiểu nhà",2]]},
+ {k:"C", name:"Combo C · Sau ngày ski", serves:10, when:"Ngày 4 và 5 ở Karakol",
+  why:"Nhiều tinh bột nóng để nạp lại sức, có nước sốt và món chiên giòn cho vui miệng.",
+  items:[["Mì Lagman kiểu nhà",4],["Cơm Ganfan kiểu nhà",3],["Manty chiên nhân thịt",2],["Hoành thánh chiên Chuchvara",1]]},
+ {k:"D", name:"Combo D · Đổi vị gà, cá, bê", serves:10, when:"Ngày 5, ngày 7 hoặc bất cứ hôm nào ngán thịt cừu",
+  why:"Món 300–350 g nên khẩu phần nhỏ, đi kèm 3 phần cơm và 1 phần mì chay để đủ no.",
+  items:[["Gà xào Kuurdak",1],["Gà sốt chua ngọt",2],["Gà sốt mè",1],["Cá sốt chua ngọt",1],["Thịt bê áp chảo với ớt",1],["Cá hồi áp chảo với ớt",1],["Cơm Ganfan kiểu nhà",3],["Mì Gyuro-lagman chay",1]]},
+ {k:"E", name:"Combo E · Nhẹ bụng và ăn chay", serves:4, when:"Gọi thêm cho 4 người ăn nhẹ hoặc ăn chay, nhập vào bất kỳ combo nào",
+  why:"Không thịt, hợp người say xe, đau bụng hoặc ăn chay.",
+  items:[["Mì Gyuro-lagman chay",2],["Manty nhân bí ngô",1],["Manty nhân khoai tây",1],["Manty chiên nhân khoai tây",1]]},
+];
+COMBOS.forEach(c=>{
+  c.total = c.items.reduce((s,[n,q])=>{
+    if(!byName[n]) throw new Error("Không có món: "+n);
+    return s + byName[n][3]*q;
+  },0);
+  c.dishes = c.items.reduce((s,[,q])=>s+q,0);
+});
+
+// Bữa tối theo ngày
+const DAYS = [
+ {d:"Ngày 1 · 9/2", place:"Bishkek", status:"Tự túc", combo:"A",
+  note:"Hạ cánh Almaty 14:50, cộng thủ tục biên giới và 4–5 giờ đường, nhóm có thể đến Bishkek vào khoảng 21–22 giờ. Nên đặt món giao về khách sạn, vì Navat có dịch vụ giao hàng.",
+  where:["Navat: chuỗi nhà hàng món Kyrgyz, có menu tiếng Anh, phí phục vụ 15%, trả được bằng thẻ","Hỏi khách sạn xem bếp còn mở không"]},
+ {d:"Ngày 2 · 10/2", place:"Chon-Kemin", status:"Lịch chưa ghi rõ bữa tối", combo:"B",
+  note:"Ngủ ở nhà nghỉ sinh thái nên thường ăn tại chỗ. Báo trước cho guide hoặc chủ nhà là 10 người để họ chuẩn bị, giá sẽ theo chủ nhà chứ không theo Navat.",
+  where:["Bữa tối nhà nghỉ: kuurdak, plov, manty, salad","Hỏi guide trước từ chiều để chủ nhà kịp nấu"]},
+ {d:"Ngày 3 · 11/2", place:"Karakol", status:"Đã gồm trong tour (Dungan dinner)", combo:"",
+  note:"Bữa tối kiểu Dungan tại nhà người địa phương, không cần đặt. Nên báo trước nếu có người ăn chay hoặc không ăn cay.",
+  where:["Món Dungan thường gặp: ganfan, lagman, salad nhiều vị, món xào"]},
+ {d:"Ngày 4 · 12/2", place:"Karakol", status:"Tự túc (sau ngày ski đầu)", combo:"C",
+  note:"Cả nhóm sẽ đói và lạnh. Nếu 10 người ăn cùng lúc, đặt chỗ trước vì nhiều quán nhỏ.",
+  where:["Ashlyan-Fu: món mì lạnh chua cay đặc sản Dungan của Karakol, quán ăn nhanh gần chợ","Cụm quán Local Karakol Food, đường Alybakov (phía sau cafe Konak)"]},
+ {d:"Ngày 5 · 13/2", place:"Karakol", status:"Tự túc (ngày ski thứ 2 hoặc nghỉ)", combo:"D",
+  note:"Ngày thứ 3 liên tiếp ở Karakol nên đổi vị sang gà, cá hoặc bê. Nếu nhóm nghỉ ski, buổi chiều có thể đi tour ăn vặt Karakol (khoảng 600 som, gần 3 giờ theo một blog du lịch).",
+  where:["Quán lớn món Dungan và Kyrgyz gần trung tâm, đặt bàn trước","Pizza chảo nổi tiếng ở Karakol cho người muốn đổi món"]},
+ {d:"Ngày 6 · 14/2", place:"Bờ nam Issyk-Kul", status:"Lịch chưa ghi rõ bữa tối", combo:"B",
+  note:"Sau suối nước nóng Ak-Suu, nhóm thường thích món nóng có nước. Ăn tại nhà nghỉ là chính, nên báo số người từ sáng.",
+  where:["Nhà nghỉ bờ nam: bữa tối nhà nấu","Cafe Argymak ở làng Bokonbaevo, khẩu phần lớn, giá rẻ (nếu nhà nghỉ gần đó)","Cá hồ Issyk-Kul: chỉ ăn nếu quán nói là cá tươi"]},
+ {d:"Ngày 7 · 15/2", place:"Bishkek", status:"Tự túc", combo:"A",
+  note:"Tối cuối ở Kyrgyzstan. Có thể chọn bữa lớn hơn: ngoài Combo A hoặc B, thêm beshbarmak (món quốc hồn) và naryn nếu có.",
+  where:["Navat: beshbarmak, naryn, kuurdak, shashlik","Faiza: nổi tiếng với plov, bình dân hơn Navat","Arzu: món Kyrgyz và châu Âu, không phục vụ rượu","Supara: món Georgia, khachapuri khổng lồ"]},
+ {d:"Ngày 8 · 16/2", place:"Almaty", status:"Tự túc, ăn sớm vì chuyến bay 7:00 sáng", combo:"",
+  note:"Phải có mặt ở sân bay khoảng 4:00 sáng nên ăn tối sớm, không ăn quá no. Có thể mua bánh baursak hoặc bánh mì ở chợ để ăn sáng sớm.",
+  where:["Sandyq, Tarih, AUYL: món Kazakh truyền thống và hiện đại","Navat Almaty: quen thuộc nếu nhóm muốn ăn lại món Kyrgyz","Gakku: nhà hàng Kazakh truyền thống, nên đặt bàn","Chợ Green Bazaar: món nướng tandoor, giá rẻ"]},
+];
+
+// Món nên thử và nơi bán theo điểm dừng
+const TRY = [
+ {stop:"Dọc đường Bishkek – Issyk-Kul", dish:"Kattama và trà sữa samovar", ru:"Каттама", what:"Bánh chiên nóng ăn kèm trà sữa nấu bằng ấm samovar, hợp để làm ấm khi dừng chân.", where:"Ak-Zhol Cafe (Boom Gorge), Apamdyn Kattamasy, Yssyk-Kattama (nếu xe đi qua tuyến này)", cost:"Rẻ"},
+ {stop:"Karakol", dish:"Ashlyan-fu", ru:"Ашлян-фу", what:"Mì lạnh, miến và bột đông trong nước chua cay, đặc sản Dungan của Karakol. Người địa phương coi đây là món nên thử số một.", where:"Quán Ashlyan-Fu gần chợ (đường Jusaev), dãy Ashlyan-Fu Alley, cụm Local Karakol Food", cost:"Khoảng 1,5–3 USD"},
+ {stop:"Karakol", dish:"Lagman và ganfan", ru:"Лагман, ганфан", what:"Mì kéo tay và cơm sốt kiểu Dungan, đậm hơn món Kyrgyz thông thường.", where:"Các quán Dungan quanh chợ và khu phố Dungan", cost:"Khoảng 1,5–3 USD"},
+ {stop:"Karakol", dish:"Tour ăn vặt Karakol", ru:"", what:"Đi nhiều quán nhỏ trong gần 3 giờ để thử nhiều món một lúc, phù hợp ngày nghỉ ski.", where:"Do một blog du lịch giới thiệu, khoảng 600 som. Cafe Zarina trong tour được Wanderlog ghi là đã đóng cửa, nên hỏi lại", cost:"Khoảng 600 som"},
+ {stop:"Karakol (sáng Chủ nhật)", dish:"Thịt cừu xiên than", ru:"Шашлык", what:"Một trang du lịch nói chợ Chủ nhật ở Karakol có xiên cừu nướng than rất ngon. 14/2 rơi vào Chủ nhật nhưng nhóm rời Karakol sau bữa sáng, nên chỉ ghé được nếu chợ họp sớm và guide đồng ý.", where:"Chợ Karakol, hỏi guide", cost:"Rẻ"},
+ {stop:"Jeti-Oguz và Skazka", dish:"Món nóng ở nhà dân hoặc cafe ven đường", ru:"", what:"Chưa có nguồn nào cho quán cụ thể ở đây. Plov và shashlik là món dễ gặp nhất ở các điểm này.", where:"Hỏi guide quán đang mở trong mùa đông", cost:"Tùy quán"},
+ {stop:"Bờ nam Issyk-Kul", dish:"Cá hồ, kattama", ru:"", what:"Một bài viết du lịch giới thiệu ashlyan-fu, kattama và cá hồ là những món nên thử ở Issyk-Kul.", where:"Cafe Argymak (Bokonbaevo), quán ven hồ", cost:"Rẻ đến vừa"},
+ {stop:"Kochkor", dish:"Quán địa phương, kymyz (sữa ngựa lên men)", ru:"Кымыз", what:"Kochkor có nhiều cafe bình dân. Chợ Kochkor nổi tiếng bán kymyz, nhưng mùa đông có thể ít hoặc không có.", where:"Các cafe ở trung tâm Kochkor, chợ Kochkor", cost:"Rẻ"},
+ {stop:"Bishkek", dish:"Beshbarmak, naryn, kuurdak, shashlik", ru:"Бешбармак, нарын", what:"Món Kyrgyz đủ loại trong một bữa, dễ gọi cho nhóm 10 người.", where:"Navat (nên đặt bàn khi đi đông, phí phục vụ 15%)", cost:"Vừa"},
+ {stop:"Bishkek", dish:"Plov", ru:"Плов", what:"Cơm pilaf nấu bằng thịt, hành, cà rốt, chuyên môn của Faiza.", where:"Faiza", cost:"Rẻ đến vừa"},
+ {stop:"Bishkek", dish:"Đồ ăn đường phố và gia vị", ru:"", what:"Chợ lớn bán đồ ăn nhanh, bánh, trái cây và gia vị để mua về làm quà.", where:"Chợ Osh Bazaar", cost:"Rẻ"},
+ {stop:"Bishkek", dish:"Khachapuri Georgia", ru:"Хачапури", what:"Bánh phô mai cỡ lớn, đổi vị khi ngán món Kyrgyz.", where:"Supara", cost:"Vừa"},
+ {stop:"Almaty", dish:"Beshbarmak và kazy", ru:"Бешбармак, казы", what:"Món quốc hồn Kazakh ăn với thịt ngựa xông khói kazy, nên chia nhau vì khẩu phần rất lớn.", where:"Sandyq, Tarih, AUYL, Gakku (Gakku nên đặt bàn)", cost:"Vừa đến cao"},
+ {stop:"Almaty", dish:"Baursak và món tandoor", ru:"Баурсак", what:"Bánh rán nhỏ đi kèm hầu hết bữa Kazakh, tiện mua mang theo cho chuyến bay sớm.", where:"Chợ Green Bazaar", cost:"Rẻ"},
+];
+
+// Khu vực: eat / do / buy = [[tiêu đề, mô tả], ...]
+const REGIONS = [
+ {id:"almaty", name:"Almaty", days:"Ngày 1 và 8", intro:"Cửa ngõ của chuyến đi, Kazakhstan. Đến lúc 14:50 và về lúc 7:00 sáng ngày 17/2 nên thời gian ở đây ngắn.",
+  eat:[["Beshbarmak và kazy","Món quốc hồn Kazakh, thịt và mì bản to, ăn kèm kazy (thịt ngựa xông khói). Khẩu phần lớn nên chia nhau."],
+       ["Manty bí ngô và thịt","Bánh bao hấp, nhân bí ngô hoặc thịt là đặc sản địa phương."],
+       ["Plov Kazakh","Cơm pilaf có cà rốt, nho khô và đôi khi có kazy."],
+       ["Baursak","Bánh rán nhỏ ăn kèm hầu hết bữa Kazakh, biểu tượng của sự hiếu khách."]],
+  do:[["Ăn tối sớm","Chuyến bay 7:00, phải có mặt ở sân bay khoảng 4:00, nên đặt bàn sớm và không ăn quá no."],
+      ["Chợ Green Bazaar","Chợ lớn có gian nướng tandoor, trái cây khô, đồ ăn chế biến sẵn."],
+      ["Dạo khu Arbat","Phố đi bộ trung tâm, nhiều quán cafe và nhà hàng."]],
+  buy:[["Kazy và shuzhuk","Xúc xích thịt ngựa, ăn ngon nhưng nên hỏi quy định mang thực phẩm về Việt Nam trước khi mua."],
+       ["Kurt","Viên phô mai khô của người du mục, dễ mang."]]},
+ {id:"bishkek", name:"Bishkek", days:"Ngày 1 và 7", intro:"Thủ đô Kyrgyzstan, dừng chân đêm đầu và đêm áp chót. Nơi dễ mua quà và ăn món Kyrgyz đủ loại nhất.",
+  eat:[["Beshbarmak và naryn","Mì và thịt luộc kiểu du mục, gọi ở Navat."],
+       ["Kuurdak và shashlik","Thịt xào hành khoai tây và thịt xiên nướng, đều có ở Navat."],
+       ["Plov","Đặc sản của quán Faiza."],
+       ["Lagman","Fakir nổi tiếng với món này."],
+       ["Khachapuri","Bánh phô mai Georgia cỡ lớn ở Supara, đổi vị khi ngán món Kyrgyz."]],
+  do:[["Chợ Osh Bazaar","Chợ lớn bán đồ ăn, gia vị, quà lưu niệm và nhạc cụ."],
+      ["Dạo trung tâm và mua sắm","Theo lịch trình, tối ngày 7 tự do đi dạo và mua sắm."],
+      ["Ăn tối ở Navat","Chuỗi nhà hàng món Kyrgyz, có menu tiếng Anh, nhận thẻ, phí phục vụ 15%."]],
+  buy:[["Kalpak","Nón nỉ trắng thêu đen, biểu tượng quốc gia. Bản làm theo kiểu nỉ giả ở chợ giá rất rẻ, khoảng 80 som."],
+       ["Shyrdak và ala-kiyiz","Thảm nỉ ghép hoặc cuộn, nhỏ thì làm tấm trải hoặc đồ trang trí."],
+       ["Đồ nỉ nhỏ","Búp bê, thú nhồi, dép, túi bằng nỉ, dễ xếp vali."],
+       ["Mật ong và đồ khô","Mật ong núi, hạt, trái cây khô bán ở chợ."],
+       ["Nhạc cụ komuz","Đàn gỗ chạm tay, quà độc đáo."],
+       ["Lưu ý","Không nên mua ở sân bay Manas vì giá rất cao. Với đồ văn hóa hoặc sản phẩm từ động vật, nên kiểm tra quy định hải quan trước khi mua."]]},
+ {id:"alaarcha", name:"Ala-Archa", days:"Ngày 2 (sáng)", intro:"Công viên quốc gia cách Bishkek khoảng 40 phút xe, khung cảnh núi tuyết, dễ đi.",
+  eat:[["Snack và đồ uống nóng","Chưa có nguồn cho quán cụ thể trong công viên vào mùa đông, nên mang bình giữ nhiệt, bánh và trà."]],
+  do:[["Đi bộ nhẹ trong tuyết","Đường dễ đi quanh khu vực đầu thung lũng, hợp để làm quen với cái lạnh."],
+      ["Chụp ảnh và chơi tuyết","Núi tuyết là phông nền chính."],
+      ["Cưỡi ngựa 2 giờ (tùy chọn)","Có tour riêng, không nằm trong lịch trình hiện tại."]],
+  buy:[["Không có gì đặc trưng","Nên mua quà ở Bishkek hoặc Kochkor thay vì ở đây."]]},
+ {id:"chonkemin", name:"Chon-Kemin", days:"Ngày 2", intro:"Thung lũng rừng thông ở phía đông Bishkek, nghỉ đêm tại nhà nghỉ sinh thái.",
+  eat:[["Trà Kyrgyz và bánh mì tươi","Nhiều nhà nghỉ đón khách bằng trà và bánh mì mới nướng."],
+       ["Bữa trưa gia đình","Theo lịch trình, ăn trưa cùng một gia đình địa phương."],
+       ["Kuurdak, plov, manty","Món nhà nấu, nên báo trước số người."]],
+  do:[["Cưỡi ngựa khoảng 4 giờ","Qua thung lũng và rừng thông, tuyến đi tùy tuyết, nhiệt độ và trình độ cả nhóm."],
+      ["Nghỉ ở nhà nghỉ sinh thái","Một số nhà nghỉ trong vùng có sauna, hỏi trước."],
+      ["Ngắm thung lũng tuyết","Đi bộ hoặc chụp ảnh quanh nhà nghỉ."]],
+  buy:[["Đồ ăn nhà làm","Mật ong và mứt do gia đình bán, hỏi chủ nhà."]]},
+ {id:"north", name:"Bờ bắc Issyk-Kul", days:"Ngày 3", intro:"Đoạn đường chạy dọc hồ từ Chon-Kemin về Karakol, dừng chụp ảnh nếu trời đẹp.",
+  eat:[["Kattama","Bánh chiên nóng ăn kèm trà sữa samovar ở các quán ven đường."],
+       ["Cá hồi hồ Issyk-Kul","Món nổi tiếng quanh hồ, chỉ ăn khi quán nói là cá tươi."]],
+  do:[["Dừng chụp ảnh ven hồ","Hồ lớn thứ hai thế giới ở độ cao lớn, mùa đông có thể có băng ven bờ."],
+      ["Ghé quán bán mật ong","Một số tour dừng ở các quán mật ong trong thung lũng Chon Ak-Suu."]],
+  buy:[["Mật ong","Mật ong bán ven đường, mua trực tiếp từ gia đình nuôi ong."]]},
+ {id:"karakol", name:"Karakol", days:"Ngày 3, 4 và 5", intro:"Thị trấn Dungan, Nga và Kyrgyz với ẩm thực được nhiều du khách đánh giá cao, và là nơi ski.",
+  eat:[["Ashlyan-fu","Mì lạnh chua cay, đặc sản số một của Karakol."],
+       ["Lagman và ganfan","Mì kéo tay và cơm sốt kiểu Dungan."],
+       ["Dungan dinner","Bữa tối tại nhà người địa phương, đã gồm trong tour (ngày 3)."],
+       ["Piroshky","Bánh nhân nhỏ bán cạnh các quán ashlyan-fu."]],
+  do:[["Nhà thờ Chúa Ba Ngôi và nhà thờ Hồi giáo Dungan","Nhà thờ Hồi giáo xây năm 1910 không dùng đinh, đều ở trung tâm."],
+      ["Ski, snowboard tại Karakol Ski Base","Thuê đồ ngay tại resort, có cáp treo và khu cao khoảng 3.040 m."],
+      ["Đường trượt xe trượt tuyết","Dành cho ai không ski, ở ngay Karakol Ski Base."],
+      ["Paragliding đôi (tùy chọn)","Chi phí riêng, tùy gió và tầm nhìn."],
+      ["Bảo tàng Przhevalsky","Cách trung tâm khoảng 10–15 phút, hợp ngày nghỉ ski."],
+      ["Chợ gia súc sáng Chủ nhật","14/2 là Chủ nhật nhưng nhóm rời Karakol sau bữa sáng, nên chỉ ghé nếu guide sắp xếp được."],
+      ["Tour ăn vặt Karakol","Đi nhiều quán nhỏ trong gần 3 giờ, khoảng 600 som."]],
+  buy:[["Ít đồ lưu niệm đặc trưng","Điểm mạnh của Karakol là đồ ăn, nên ăn là chính."],
+       ["Đồ thủ công Dungan","Chưa có nguồn cụ thể, hỏi guide hoặc chợ trung tâm."]]},
+ {id:"jeti", name:"Jeti-Oguz và Skazka", days:"Ngày 6", intro:"Hai điểm tham quan thiên nhiên đá đỏ trên đường từ Karakol về bờ nam.",
+  eat:[["Món nóng ở cafe ven đường","Chưa có nguồn cho quán cụ thể, hỏi guide quán đang mở trong mùa đông."]],
+  do:[["Jeti-Oguz, Seven Bulls","Bảy khối đá sa thạch đỏ như bầy bò nằm, cùng Broken Heart rock."],
+      ["Skazka Canyon","Đi bộ ngắn, chụp ảnh với những dải đá nhiều màu như xương sống rồng."],
+      ["Chú ý đường trơn","Mùa đông có băng, đi giày đế bám."]],
+  buy:[["Ảnh và kỷ niệm","Không có sản phẩm đặc trưng, mua quà ở Kochkor hoặc Bishkek."]]},
+ {id:"south", name:"Bokonbaevo và Ak-Suu", days:"Ngày 6", intro:"Bờ nam Issyk-Kul, nơi có thợ săn đại bàng, suối nước nóng và nhà nghỉ qua đêm.",
+  eat:[["Cafe Argymak","Quán ở làng Bokonbaevo, khẩu phần lớn, giá rẻ."],
+       ["Kattama và cá hồ","Món được giới thiệu quanh Issyk-Kul."],
+       ["Bữa tối nhà nghỉ","Thường ăn tại chỗ, báo số người từ sáng."]],
+  do:[["Eagle hunting show","Xem thợ săn đại bàng (berkutchi), cách huấn luyện và nghe về văn hóa săn truyền thống."],
+      ["Ngâm suối nước nóng Ak-Suu","Có nhiều hồ nhiệt độ khác nhau, mang đồ bơi và khăn."],
+      ["Bắn cung (tùy tour)","Một số chương trình có phần bắn cung, hỏi guide."]],
+  buy:[["Thảm nỉ và đồ thủ công","Bokonbaevo nổi tiếng với thợ làm thảm nỉ."]]},
+ {id:"kochkor", name:"Kochkor", days:"Ngày 7", intro:"Trung tâm làm nỉ của Kyrgyzstan, ghé workshop rồi chạy về Bishkek.",
+  eat:[["Cafe địa phương","Nhiều quán bình dân món Kyrgyz và châu Âu."],
+       ["Kymyz","Sữa ngựa lên men, bán ở chợ Kochkor, mùa đông có thể ít hoặc không có."]],
+  do:[["Workshop làm thảm nỉ","Xem và thử làm nỉ, ghép hoa văn."],
+      ["Xem xưởng thủ công","Các xưởng bán sản phẩm do chính thợ làm."]],
+  buy:[["Shyrdak và ala-kiyiz","Hai loại thảm nỉ truyền thống, mua trực tiếp từ xưởng."],
+       ["Nỉ thủ công nhỏ","Dép, túi, kalpak, thú nhồi, dễ mang về."],
+       ["Lưu ý","Nên mua từ hợp tác xã hoặc xưởng để tiền đến tay thợ làm."]]},
+];
+
+
+const SHORT={almaty:"Almaty",bishkek:"Bishkek",alaarcha:"Ala-Archa",chonkemin:"Chon-Kemin",north:"Issyk-Kul",karakol:"Karakol",jeti:"Jeti-Oguz",south:"Ak-Suu",kochkor:"Kochkor"};
+const TABS=["Khu vực","Thực đơn","Combo 10 người","Bữa tối theo ngày","Nên thử"];
+let tab=0,grp="Tất cả",reg="almaty";
+const groups=["Tất cả",...new Set(D.map(d=>d[0]))];
+const $=id=>document.getElementById(id);
+const pr=s=>`<div class="pr">${s} som<small>≈ ${vnd(s)}đ</small></div>`;
+
+/* route picture */
+const box=$("route");
+function seed(n){let s=n;return()=>(s=s*16807%2147483647)/2147483647}
+function peaks(W,H,base,amp,step,r){let p=`M0 ${H}L0 ${base}`;for(let x=0;x<=W+step;x+=step){const h=base-amp*(.35+.65*r());p+=`L${x} ${h}L${x+step/2} ${base-amp*.25*r()}`}return p+`L${W} ${H}Z`}
+function snow(W,base,amp,step,r){let p="";for(let x=0;x<=W+step;x+=step){const h=base-amp*(.35+.65*r());r();const w=step*.18;p+=`M${x-w} ${h+amp*.22}L${x} ${h}L${x+w} ${h+amp*.22}L${x+w*.35} ${h+amp*.15}L${x} ${h+amp*.24}L${x-w*.4} ${h+amp*.14}Z`}return p}
+function draw(){
+  const W=box.clientWidth,H=box.clientHeight;if(!W)return;
+  const narrow=W<620,road=H-58,m=narrow?28:56;
+  const ids=REGIONS.map(r=>r.id);
+  const xs=ids.map((_,i)=>m+(W-2*m)*i/(ids.length-1));
+  const ys=ids.map((_,i)=>road+Math.sin(i*1.1)*10);
+  let path=`M${xs[0]} ${ys[0]}`;for(let i=1;i<xs.length;i++){const cx=(xs[i-1]+xs[i])/2;path+=`C${cx} ${ys[i-1]} ${cx} ${ys[i]} ${xs[i]} ${ys[i]}`}
+  const st=Math.max(70,W/9);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tuyến đường 9 điểm dừng, chọn một điểm để xem khu vực">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8455a"/><stop offset="1" stop-color="#c00d25"/></linearGradient></defs>
+  <path d="${peaks(W,H,road-20,H*.62,st*1.3,seed(7))}" fill="#e04257" opacity=".55"/>
+  <path d="${snow(W,road-20,H*.62,st*1.3,seed(7))}" fill="#fff" opacity=".45"/>
+  <path d="${peaks(W,H,road+4,H*.48,st,seed(31))}" fill="url(#g1)"/>
+  <path d="${snow(W,road+4,H*.48,st,seed(31))}" fill="#fff" opacity=".92"/>
+  <rect x="0" y="${road+14}" width="${W}" height="${H}" fill="#a80b20"/>
+  <circle cx="${W-m-10}" cy="${H*.2}" r="${narrow?16:24}" fill="#ffb81c"/>
+  <path d="${path}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>`;
+  ids.forEach((id,i)=>{
+    const on=id===reg,x=xs[i],y=ys[i],up=narrow&&i%2===1;
+    const ly=up?y-18:y+28;
+    s+=`<g class="stop" tabindex="0" role="button" data-r="${id}" aria-label="${SHORT[id]}" aria-pressed="${on}">
+    <circle cx="${x}" cy="${y}" r="20" fill="transparent"/>
+    <circle class="ring" cx="${x}" cy="${y}" r="${on?11:7}" fill="${on?'#ffb81c':'#fff'}" stroke="${on?'#fff':'#a80b20'}" stroke-width="${on?3:2}"/>
+    <text x="${x}" y="${ly}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${narrow?12:14}" font-weight="${on?700:500}" fill="${on?'#ffd36b':'#fff'}">${SHORT[id]}</text></g>`;
+  });
+  box.innerHTML=s+"</svg>";
+}
+const ro=new ResizeObserver(draw);ro.observe(box);
+
+/* views */
+function vRegion(){
+  const r=REGIONS.find(x=>x.id===reg);
+  const col=(t,arr)=>`<section class="col"><h3>${t}<span>${arr.length}</span></h3>${arr.map(([a,b])=>`<div class="item"><b>${a}</b><div>${b}</div></div>`).join("")}</section>`;
+  return `<div class="lead"><h2>${r.name}</h2><div class="when">${r.days}</div><p>${r.intro}</p></div>
+  <div class="cols">${col("Món ăn",r.eat)}${col("Hoạt động",r.do)}${col("Quà và đồ đặc trưng",r.buy)}</div>`;
+}
+function vMenu(){
+  const q=($("q")?.value||"").trim().toLowerCase();
+  const list=D.filter(d=>(grp==="Tất cả"||d[0]===grp)&&(!q||(d[1]+d[2]+d[5]).toLowerCase().includes(q)));
+  return `<div class="lead"><h2>Thực đơn</h2><div class="when">${list.length} món</div><p>Tên tiếng Việt, tên gốc tiếng Nga để chỉ cho nhân viên, giá som và đồng.</p></div>
+  <div class="chips">${groups.map(x=>`<button class="chip" data-g="${x}" aria-pressed="${x===grp}">${x}</button>`).join("")}</div>
+  <div class="dishes">${list.map(d=>`<div class="dish"><div><div class="n">${d[1]}${d[6]?'<span class="star">nên thử</span>':''}</div><div class="ru">${d[2]}</div></div>${pr(d[3])}<div class="d">${d[5]}</div>${d[4]?`<div class="meta">${d[4]}</div>`:""}</div>`).join("")||'<div class="empty">Không có món nào khớp.</div>'}</div>`;
+}
+function vCombo(){
+  return `<div class="lead"><h2>Combo cho 10 người</h2><div class="when">6 nam · 4 nữ</div><p>Khoảng 10–11 món chính chia chung. Nam ăn nhiều hơn nên mì và cơm có thể gọi dư nửa phần. Giá theo bảng giá Navat ở Bishkek.</p></div>
+  <div class="combos">${COMBOS.map(c=>`<article class="combo"><div class="top"><h3>${c.name}</h3><div class="when">${c.when}</div>
+  <div class="pp"><strong>≈ ${vnd(c.total/c.serves)}đ</strong><span>mỗi người · ${Math.round(c.total/c.serves)} som</span></div></div>
+  <p class="why">${c.why}</p>
+  <table>${c.items.map(([n,q])=>`<tr><td>${n}<small>${byName[n][2]}</small></td><td class="q">× ${q}</td><td class="p">${byName[n][3]*q} som</td></tr>`).join("")}</table>
+  <div class="tot"><span>${c.serves} người · ${c.dishes} phần</span><span>${c.total.toLocaleString("vi-VN")} som</span></div></article>`).join("")}</div>`;
+}
+function vDays(){
+  return `<div class="lead"><h2>Bữa tối theo ngày</h2><div class="when">8 tối</div><p>Chỉ bữa tối ngày 3 được ghi là đã gồm trong tour. Lịch gốc ghi nhóm 6–8 khách, nên 10 người cần xác nhận lại với đơn vị tổ chức.</p></div>
+  <div class="days">${DAYS.map(x=>{const c=COMBOS.find(c=>c.k===x.combo);const [d,dt]=x.d.split(" · ");
+  return `<div class="day"><div class="dt">${dt}<small>${d}</small></div><div><h3>${x.place}</h3>
+  <span class="tag ${/gồm/.test(x.status)?'inc':''}">${x.status}</span>${c?`<span class="tag">${c.name.split(" · ")[0]}</span>`:""}
+  <p>${x.note}</p>${c?`<div class="cb"><b>${c.name.split(" · ")[1]}:</b> ${c.items.map(([n,q])=>q+" "+n).join(", ")}. Khoảng ${vnd(c.total/c.serves)}đ mỗi người.</div>`:""}
+  <ul>${x.where.map(w=>`<li>${w}</li>`).join("")}</ul></div></div>`}).join("")}</div>`;
+}
+function vTry(){
+  const stops=[...new Set(TRY.map(t=>t.stop))];
+  return `<div class="lead"><h2>Món nên thử và nơi bán</h2><div class="when">${TRY.length} gợi ý</div><p>Theo thứ tự điểm dừng trên hành trình.</p></div>
+  <div class="stops">${stops.map(s=>`<section class="col"><h3>${s}<span>${TRY.filter(t=>t.stop===s).length}</span></h3>${TRY.filter(t=>t.stop===s).map(t=>`<div class="item"><b>${t.dish} <span class="cost">· ${t.cost}</span></b>${t.ru?`<div>${t.ru}</div>`:""}<div style="color:var(--ink)">${t.what}</div><div>Nơi bán: ${t.where}</div></div>`).join("")}</section>`).join("")}</div>`;
+}
+function tools(){
+  if(tab===0) return `<select id="reg-sel" aria-label="Chọn khu vực">${REGIONS.map(r=>`<option value="${r.id}" ${r.id===reg?"selected":""}>${r.name} · ${r.days}</option>`).join("")}</select>`;
+  if(tab===1) return `<input id="q" type="search" placeholder="Tìm món: mì, manty, куурдак…" aria-label="Tìm món">`;
+  return "";
+}
+function renderTabs(){
+  $("tabs").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-t="${i}" aria-selected="${i===tab}">${t}</button>`).join("");
+  $("tools").innerHTML=tools();
+}
+function renderView(){$("view").innerHTML=[vRegion,vMenu,vCombo,vDays,vTry][tab]()}
+function render(){renderTabs();renderView();draw()}
+function pickRegion(id){reg=id;tab=0;render();$("view").scrollIntoView({block:"start"})}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-t]");if(t){tab=+t.dataset.t;render();return}
+  const g=e.target.closest("[data-g]");if(g){grp=g.dataset.g;renderView();return}
+  const r=e.target.closest("[data-r]");if(r){pickRegion(r.dataset.r)}
+});
+document.addEventListener("keydown",e=>{const r=e.target.closest&&e.target.closest("[data-r]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pickRegion(r.dataset.r)}});
+document.addEventListener("change",e=>{if(e.target.id==="reg-sel"){reg=e.target.value;renderView();draw()}});
+document.addEventListener("input",e=>{if(e.target.id==="q")renderView()});
+render();
+}
+</script>
+</body>
+</html>
