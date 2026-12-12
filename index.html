@@ -53,7 +53,7 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em;line-heig
 .tools{display:flex;gap:8px;flex:1 1 260px;justify-content:flex-end}
 select,input{font:16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px;width:100%;max-width:340px}
 select:focus,input:focus,.tab:focus-visible,.chip:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
-@media(max-width:600px){.tools{justify-content:stretch}select,input{max-width:none}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.tabs::-webkit-scrollbar{display:none}.tab{flex:none;padding:8px 11px;font-size:13.5px;min-height:38px}main{scroll-margin-top:150px}}
+@media(max-width:600px){.tools{justify-content:stretch}select,input{max-width:none}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.tabs::-webkit-scrollbar{display:none}.tab{flex:none;padding:8px 11px;font-size:13.5px;min-height:38px}}
 </style>
 <nav class="bar">
   <div class="wrap">
@@ -63,7 +63,7 @@ select:focus,input:focus,.tab:focus-visible,.chip:focus-visible{outline:2px soli
 </nav>
 
 <style>
-main{padding-top:clamp(20px,3vw,36px);padding-bottom:48px;scroll-margin-top:72px}
+main{padding-top:clamp(20px,3vw,36px);padding-bottom:48px}
 .lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;margin-bottom:22px}
 .lead h2{font-size:clamp(28px,4vw,40px);font-weight:800}
 .lead .when{font:600 14px Inter;color:var(--redd);white-space:nowrap}
@@ -407,7 +407,7 @@ function renderTabs(){
 }
 function renderView(){$("view").innerHTML=[vRegion,vMenu,vCombo,vDays,vTry][tab]()}
 function render(){renderTabs();renderView();draw()}
-function pickRegion(id){reg=id;tab=0;render();$("view").scrollIntoView({block:"start"})}
+function pickRegion(id){reg=id;tab=0;render();const bar=document.querySelector(".bar");window.scrollTo({top:$("view").getBoundingClientRect().top+scrollY-bar.offsetHeight+4})}
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-t]");if(t){tab=+t.dataset.t;render();return}
   const g=e.target.closest("[data-g]");if(g){grp=g.dataset.g;renderView();return}
