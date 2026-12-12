@@ -53,7 +53,7 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em;line-heig
 .tools{display:flex;gap:8px;flex:1 1 260px;justify-content:flex-end}
 select,input{font:16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px;width:100%;max-width:340px}
 select:focus,input:focus,.tab:focus-visible,.chip:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
-@media(max-width:600px){.tools{justify-content:stretch}select,input{max-width:none}.tab{padding:8px 11px;font-size:13.5px}}
+@media(max-width:600px){.tools{justify-content:stretch}select,input{max-width:none}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.tabs::-webkit-scrollbar{display:none}.tab{flex:none;padding:8px 11px;font-size:13.5px;min-height:38px}main{scroll-margin-top:150px}}
 </style>
 <nav class="bar">
   <div class="wrap">
@@ -63,7 +63,7 @@ select:focus,input:focus,.tab:focus-visible,.chip:focus-visible{outline:2px soli
 </nav>
 
 <style>
-main{padding-top:clamp(20px,3vw,36px);padding-bottom:48px}
+main{padding-top:clamp(20px,3vw,36px);padding-bottom:48px;scroll-margin-top:72px}
 .lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;margin-bottom:22px}
 .lead h2{font-size:clamp(28px,4vw,40px);font-weight:800}
 .lead .when{font:600 14px Inter;color:var(--redd);white-space:nowrap}
@@ -341,9 +341,9 @@ function draw(){
   let path=`M${xs[0]} ${ys[0]}`;for(let i=1;i<xs.length;i++){const cx=(xs[i-1]+xs[i])/2;path+=`C${cx} ${ys[i-1]} ${cx} ${ys[i]} ${xs[i]} ${ys[i]}`}
   const st=Math.max(70,W/9);
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tuyến đường 9 điểm dừng, chọn một điểm để xem khu vực">
-  <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8455a"/><stop offset="1" stop-color="#c00d25"/></linearGradient></defs>
-  <path d="${peaks(W,H,road-20,H*.62,st*1.3,seed(7))}" fill="#e04257" opacity=".55"/>
-  <path d="${snow(W,road-20,H*.62,st*1.3,seed(7))}" fill="#fff" opacity=".45"/>
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b80b22"/><stop offset="1" stop-color="#9c0a1d"/></linearGradient></defs>
+  <path d="${peaks(W,H,road-20,H*.62,st*1.3,seed(7))}" fill="#f07a88" opacity=".5"/>
+  <path d="${snow(W,road-20,H*.62,st*1.3,seed(7))}" fill="#fff" opacity=".7"/>
   <path d="${peaks(W,H,road+4,H*.48,st,seed(31))}" fill="url(#g1)"/>
   <path d="${snow(W,road+4,H*.48,st,seed(31))}" fill="#fff" opacity=".92"/>
   <rect x="0" y="${road+14}" width="${W}" height="${H}" fill="#a80b20"/>
